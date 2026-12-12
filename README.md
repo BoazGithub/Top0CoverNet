@@ -257,7 +257,7 @@ python train.py --config configs/top0covernet_skwanda.yaml --opts data.fold=1   
 python train.py --config configs/top0covernet_skwanda.yaml --resume work_dirs/top0covernet_skwanda/last.pth
 ```
 
-Defaults follow the paper: AdamW (β = 0.9/0.999, weight decay 0.01), learning rate 1e-3 decayed by 0.95 every
+Defaults follow: AdamW (β = 0.9/0.999, weight decay 0.01), learning rate 1e-3 decayed by 0.95 every
 10 epochs (floor 1e-5), batch size 16, 200 epochs, early stopping with patience 20 on validation mIoU.
 
 ### 🔬 Reproducing the Ablations
@@ -353,8 +353,6 @@ channels; (h) overlay. Dominant channels respond to the coherent road region rat
 | w/o NEBRLM | 69.2 | 0.642 | 0.712 |
 | No structural component | 68.5 | 0.635 | 0.618 |
 
-Numbers are those reported in the paper. Retrained results may differ with hardware, data version and seed.
-
 ---
 
 ## 🗂️ Repository Structure
@@ -381,7 +379,7 @@ Top0CoverNet/
 - **Topological loss cost.** Persistence diagrams are computed on CPU with GUDHI on class maps resized to
   `loss.topo_size` (default 64×64), for each class present in an image.
 - **Compactness.** A pixelised square scores π/4 under `4πA/P²`, so the compactness term acts as a prior and
-  never reaches zero; it is unsuitable for elongated classes (see the limitations in the paper).
+  never reaches zero; it is unsuitable for elongated classes.
 
 ---
 
